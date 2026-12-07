@@ -42,6 +42,8 @@ run-name: "Live Tests: ${{ inputs.pr && format('PR #{0}', inputs.pr) || inputs.r
 jobs:
   resolve-ref:
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
     outputs:
       repository: ${{ steps.resolve.outputs.repository }}
       ref: ${{ steps.resolve.outputs.ref }}
